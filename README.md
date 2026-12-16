@@ -1,29 +1,35 @@
 # Aurient Android releases
 
-This public repository hosts downloadable Aurient Android APK releases. Each version lives at `android/v<version>/aurient.apk` (for example, `android/v1.2.3/aurient.apk`).
+This public repository hosts Android installer releases. The app reads the release manifest directly from GitHub; Supabase is not used for APK hosting or release metadata.
 
-## Upload a new APK using GitHub's website
+## Publish a new release (click-by-click)
 
 1. Open [Caylussuss/aurient-releases](https://github.com/Caylussuss/aurient-releases).
-2. Open the `android/` folder.
-3. Select **Add file → Create new file**.
-4. In the filename field, enter `v<version>/.gitkeep` (for example, `v1.2.3/.gitkeep`). This creates the version folder. Use the exact same version as the Android APK's version name.
-5. Commit the new file to `main`.
-6. Open the new `android/v<version>/` folder.
-7. Select **Add file → Upload files**.
-8. Drag the APK into the upload area, or choose it from your device.
-9. Make sure the uploaded file is named exactly **`aurient.apk`**. Rename the APK to `aurient.apk` before uploading if necessary.
-10. Confirm the destination path is exactly **`android/v<version>/aurient.apk`**. The folder must be named `v` followed by the version, and must match the version in the app's release record.
-11. Enter a commit message such as `Upload Android v1.2.3`, then choose **Commit changes** to `main`.
+2. Open the `android` folder.
+3. Click **Add file** → **Create new file**.
+4. Enter `vX.Y.Z/.gitkeep` (replace `X.Y.Z` with the release version).
+5. Click **Commit changes** to create the version folder.
+6. Open the new `android/vX.Y.Z` folder.
+7. Click **Add file** → **Upload files**.
+8. Select the APK from your computer and rename the uploaded file to exactly `aurient.apk`.
+9. Click **Commit changes**.
+10. Open `android/latest.json` and click the pencil **Edit this file** button.
+11. Update `version_name` to the release name, increase `version_code` to the Android APK's integer versionCode, set `apk_url` to the matching direct-download URL below, and update `notes`.
+12. Click **Commit changes**. The app checks this manifest for a newer Android release.
 
-Do not upload the APK directly into `android/`, and do not use a different APK filename.
+## Manifest format
 
-## Download URL
+```json
+{
+  "version_name": "1.0.0",
+  "version_code": 1,
+  "apk_url": "https://github.com/Caylussuss/aurient-releases/raw/main/android/v1.0.0/aurient.apk",
+  "notes": ""
+}
+```
 
-Use this direct-download URL pattern in Aurient:
+## Direct download URL pattern
 
-`https://github.com/Caylussuss/aurient-releases/raw/main/android/v<version>/aurient.apk`
+`https://github.com/Caylussuss/aurient-releases/raw/main/android/vX.Y.Z/aurient.apk`
 
-Replace `<version>` with the folder version, without angle brackets. Example:
-
-`https://github.com/Caylussuss/aurient-releases/raw/main/android/v1.2.3/aurient.apk`
+Replace `X.Y.Z` with the folder's version. The GitHub `raw` URL redirects to the binary download. Keep the manifest URL and uploaded folder version in sync.
